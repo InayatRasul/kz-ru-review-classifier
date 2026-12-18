@@ -81,6 +81,8 @@ pytest
 
 ### Train Models (8-Run Experiment Matrix)
 
+You can run the full 8-run matrix either via the **Google Colab GPU notebook wrapper** (`train_colab.ipynb`) or directly via the exact CLI commands below:
+
 ```bash
 # Baseline: 1-layer PyTorch LSTM from scratch (3 seeds)
 python -m review_classifier.run_experiment --model lstm_scratch --seed 42

@@ -7,8 +7,9 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 
-# Local model weights (hosted via GitHub Release, not Git)
+# Local model weights & scratch reruns (weights hosted via GitHub Release, not Git)
 checkpoints/
+colab_rerun/
 *.pt
 *.pth
 *.bin
