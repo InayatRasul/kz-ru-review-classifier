@@ -51,7 +51,7 @@ Every review receives **exactly one** category. When a review mentions more than
 ## 2. Data Sources & Zero-Leakage Protocol
 
 - **Frozen Test Set (`data/test.csv`)**: **120 real product & shopping reviews** (30 per category; **44 `kk`, 60 `ru`, 16 `mixed`** — per Option C rules, since `mixed` has fewer than 20 reviews, its examples are analyzed qualitatively rather than quoting a noisy score). Collected freshly (April 2024 – December 2026) from 22 public Kazakhstani e-commerce sources disjoint from the training pool (`flip.kz` public product pages plus Apple App Store KZ & Google Play KZ reviews for Temu, Ozon, Flip, Technodom, Sulpak, Arbuz.kz, Lamoda, AliExpress, Joom, Gold Apple, Magnum Go, Pinduoduo, Evrika, Alibaba, and Shein; `robots.txt` checked and every source cited in `data/test.csv`). Committed and pushed to GitHub **before any model training begins** and never modified afterward. Original pre-labeling records are preserved locally outside this public repository for defense inspection.
-- **Training Pool (`data/train.csv`, `data/val.csv`)**: **1,000 real reviews** (800 train / 200 validation, stratified by `category × language_group`) sourced strictly from platforms disjoint from the test set:
+- **Training Pool (`data/train.csv`, `data/val.csv`)**: **995 unique real reviews** (**795 train / 200 validation**, group-aware stratified by `category × language_group`, after removing 5 intra-pool duplicates from 1,000 mined candidates; `dropped_test_overlap = 0` logged in `data/split_audit.json`) sourced strictly from platforms disjoint from the test set:
   1. **KazSAnDRA** (`IS2AI/KazSAnDRA`, `market` domain filtered strictly to `kas` / Kaspi.kz rows — excluding `fli` rows completely; Yeshpanov & Varol, 2024, `arXiv:2403.19335`) for Kazakh and Kazakh-Russian code-switched reviews.
   2. **Wildberries Feedbacks** (`nyuuzyou/wb-feedbacks`, CC0-1.0) for Russian e-commerce product reviews.
 - **Anti-Leakage Checks**:
@@ -99,13 +99,59 @@ python -m review_classifier.run_experiment --model distilbert_frozen --seed 42
 python -m review_classifier.run_experiment --model distilbert_high_lr --seed 42
 ```
 
-### Recompute Every Reported Metric From Saved Predictions (No Model Required)
+### Recompute Every Reported Metric & Figure From Saved Predictions (No Model Required)
 
 ```bash
-python -m review_classifier.evaluate --predictions-dir predictions --output-dir reports/metrics
+python -m review_classifier.evaluate \
+  --predictions-dir predictions \
+  --test-csv data/test.csv \
+  --output-dir reports/metrics \
+  --histories-dir experiments \
+  --figures-dir reports/figures
 ```
 
 ### Trained Weights & One-Cell Local CPU Inference Demo
 
-- **Trained weights**: Hosted on the public GitHub Release (`v1.0-weights`) of this repository (link populated after training completes).
-- **One-cell demo**: Open `demo_inference.ipynb` (or run `python -m review_classifier.infer --checkpoint checkpoints/distilbert_finetuned_seed42 --text "Товар жақсы, но доставка кешігіп келді"`) — runs locally on CPU in under 1 minute.
+- **Trained weights (GitHub Release `v1.0-weights`)**: [https://github.com/InayatRasul/kz-ru-review-classifier/releases/tag/v1.0-weights](https://github.com/InayatRasul/kz-ru-review-classifier/releases/tag/v1.0-weights)
+  - Contains `checkpoints/distilbert_finetuned_seed42` (`best_val_macro_f1 = 0.8639`) and `checkpoints/lstm_scratch_seed42` (`best_val_macro_f1 = 0.7152`).
+  - Download & extract into the repository root:
+    ```bash
+    curl -L -o best_weights.tar.gz \
+      https://github.com/InayatRasul/kz-ru-review-classifier/releases/download/v1.0-weights/best_weights.tar.gz
+    tar -xzf best_weights.tar.gz
+    ```
+- **One-cell demo**: Open `demo_inference.ipynb` (loads `checkpoints/distilbert_finetuned_seed42` once on CPU and classifies Kazakh, Russian, and mixed reviews in ~2 seconds, well under 1 minute) or run via CLI:
+  ```bash
+  python -m review_classifier.infer \
+    --checkpoint checkpoints/distilbert_finetuned_seed42 \
+    --text "Товар өте жақсы, но доставка бір аптаға кешігіп келді, курьер звондамады."
+  ```
+
+---
+
+## 4. Verified Results Summary (Frozen Test Set, n = 120)
+
+All 8 training runs executed on Google Colab GPU (`Tesla T4`, `Python 3.13.18`, `torch 2.14.1+cu130`, `transformers 5.24.1`; exact per-run metadata and commands in `experiments/experiment_log.csv`). Local CPU inference and automated tests run on `Python 3.12.16` with pinned `requirements.txt` (`torch==2.6.0`, `transformers==4.49.0`). Every metric below is recomputed solely from `predictions/*.csv` via `python -m review_classifier.evaluate`.
+
+| Model Configuration | Seeds | Val Macro-F1 | Test Accuracy | Test Macro-F1 (Main Metric) |
+| --- | --- | --- | --- | --- |
+| `lstm_scratch` (baseline) | 42, 123, 777 | 0.6485 ± 0.0589 | 0.5028 ± 0.0809 | **0.4696 ± 0.0998** |
+| `distilbert_finetuned` (main) | 42, 123, 777 | 0.8594 ± 0.0047 | 0.6000 ± 0.0083 | **0.5894 ± 0.0156** |
+| `distilbert_frozen` (ablation) | 42 | 0.4787 | 0.4833 | **0.4831** |
+| `distilbert_high_lr` (`lr=5e-4`, negative result) | 42 | 0.1016 | 0.2500 | **0.1000** |
+
+### Per-Language Group Test Macro-F1 (3-Seed Mean ± Std)
+
+| Language Group | Test Count (`n`) | `lstm_scratch` | `distilbert_finetuned` |
+| --- | --- | --- | --- |
+| `ru` (Russian) | 60 | 0.4414 ± 0.1493 | **0.6900 ± 0.0323** |
+| `kk` (Kazakh) | 44 | 0.4622 ± 0.0712 | **0.4970 ± 0.0282** |
+| `mixed` (KZ+RU) | 16 (`< 20`) | *Score suppressed — qualitative analysis* | *Score suppressed — qualitative analysis* |
+
+### Deliverables in Repository
+
+- **Report (2-page PDF)**: `reports/CSCI1409_Report.pdf`
+- **Defense Slides (5 slides)**: `reports/CSCI1409_Defense_Slides.pdf`
+- **Experiment Log & Loss Histories**: `experiments/experiment_log.csv`, `experiments/history_*.json`
+- **Saved Test Predictions**: `predictions/*.csv` (all 8 runs)
+- **Recomputed Metrics, Error JSONs & Figures**: `reports/metrics/recomputed_metrics.json`, `reports/metrics/errors_*.json`, `reports/figures/`

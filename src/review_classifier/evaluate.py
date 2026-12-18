@@ -187,7 +187,7 @@ def plot_loss_curves(
         ax.grid(True, alpha=0.3)
         ax.legend()
     fig.tight_layout()
-    fig.savefig(output_path, dpi=200)
+    fig.savefig(output_path, dpi=200, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -198,7 +198,7 @@ def plot_confusion_matrix(
 ) -> None:
     """Save a readable 4x4 confusion matrix heatmap."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    fig, ax = plt.subplots(figsize=(5.5, 4.5))
+    fig, ax = plt.subplots(figsize=(5.8, 4.6))
     im = ax.imshow(cm, cmap="Blues")
     short_labels = ["delivery", "quality", "wrong_item", "positive"]
     ax.set_xticks(range(len(short_labels)))
@@ -207,7 +207,7 @@ def plot_confusion_matrix(
     ax.set_yticklabels(short_labels)
     ax.set_xlabel("Predicted Category")
     ax.set_ylabel("True Category")
-    ax.set_title(title)
+    ax.set_title(title, fontsize=11, pad=10)
     max_val = max((max(row) for row in cm), default=1)
     for i, row in enumerate(cm):
         for j, val in enumerate(row):
@@ -215,8 +215,50 @@ def plot_confusion_matrix(
             ax.text(j, i, str(val), ha="center", va="center", color=color, fontsize=11)
     fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
     fig.tight_layout()
-    fig.savefig(output_path, dpi=200)
+    fig.savefig(output_path, dpi=200, bbox_inches="tight")
     plt.close(fig)
+
+
+def generate_report_figures(
+    per_run: Mapping[str, Mapping[str, Any]],
+    histories_dir: Path,
+    figures_dir: Path,
+) -> list[Path]:
+    """Generate loss-curve and confusion-matrix PNGs strictly from saved histories and metrics."""
+    written: list[Path] = []
+    history_specs: tuple[tuple[str, str], ...] = (
+        ("LSTM Scratch (seed=42, lr=1e-3)", "history_lstm_scratch_seed42.json"),
+        ("DistilBERT Fine-tuned (seed=42, lr=2e-5)", "history_distilbert_finetuned_seed42.json"),
+        ("Negative Result: DistilBERT High LR (lr=5e-4)", "history_distilbert_high_lr_seed42.json"),
+    )
+    histories_by_label: dict[str, dict[str, Any]] = {}
+    for label, filename in history_specs:
+        path = histories_dir / filename
+        if path.exists():
+            histories_by_label[label] = json.loads(path.read_text(encoding="utf-8"))
+    if histories_by_label:
+        loss_path = figures_dir / "loss_curves.png"
+        plot_loss_curves(histories_by_label, loss_path)
+        written.append(loss_path)
+
+    cm_specs: tuple[tuple[str, str, str], ...] = (
+        (
+            "distilbert_finetuned_seed42",
+            "cm_distilbert_seed42.png",
+            "DistilBERT Fine-tuned (seed=42) — Test Confusion Matrix",
+        ),
+        (
+            "lstm_scratch_seed42",
+            "cm_lstm_seed42.png",
+            "LSTM Scratch (seed=42) — Test Confusion Matrix",
+        ),
+    )
+    for run_id, filename, title in cm_specs:
+        if run_id in per_run:
+            out_path = figures_dir / filename
+            plot_confusion_matrix(per_run[run_id]["confusion_matrix"], out_path, title=title)
+            written.append(out_path)
+    return written
 
 
 def main() -> None:
@@ -227,6 +269,8 @@ def main() -> None:
     parser.add_argument("--predictions-dir", type=Path, default=Path("predictions"))
     parser.add_argument("--test-csv", type=Path, default=Path("data/test.csv"))
     parser.add_argument("--output-dir", type=Path, default=Path("reports/metrics"))
+    parser.add_argument("--histories-dir", type=Path, default=Path("experiments"))
+    parser.add_argument("--figures-dir", type=Path, default=None)
     args = parser.parse_args()
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
@@ -267,6 +311,8 @@ def main() -> None:
     (args.output_dir / "recomputed_metrics.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
     )
+    if args.figures_dir is not None:
+        generate_report_figures(per_run, args.histories_dir, args.figures_dir)
     print(json.dumps(multi_seed_summary, ensure_ascii=False, indent=2))
 
 

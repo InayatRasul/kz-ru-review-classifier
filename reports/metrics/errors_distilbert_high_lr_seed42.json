@@ -1,0 +1,818 @@
+{
+  "kk": [
+    {
+      "review_id": "test_001",
+      "text": "Өте нашар сервис, жұмыстарына немқұрайлы қарайды. Оператормен байланысқа шығу үшін ЖИ-дің әңгімесін тыңдап отыру керек. Одан бөлек тауардың келу уақытысын 3 рет өзгертіп соңында келу күнінен өтіп кетіп курьерге берілмеген. Бағалы уақыттарым кетті, оның орнына дүкеннен ала салған әлде қайда дұрыс сияқты",
+      "source": "arbuz_kz_appstore_kz (2026-08-10)",
+      "true_category": "delivery_problem",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303836,
+      "true_prob": 0.294067
+    },
+    {
+      "review_id": "test_002",
+      "text": "Жиі тапсырыс уақытын ары қарай ұзарта береді",
+      "source": "ozon_appstore_kz (2026-12-16)",
+      "true_category": "delivery_problem",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303848,
+      "true_prob": 0.294066
+    },
+    {
+      "review_id": "test_003",
+      "text": "Жеткізу уақытын үнемі өзгертеді. Қазақша мәзір мүлдем жоқ. Тауардан бас тартқан соң ақшамды қайтармады.",
+      "source": "ozon_kz_gplay (2024-08-15)",
+      "true_category": "delivery_problem",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303863,
+      "true_prob": 0.294065
+    },
+    {
+      "review_id": "test_004",
+      "text": "03.08.2026 күні тауарға тапсырыс берген болатынмын. Смс хатпен тауар жолда деп адамды алдап, уақытында тауарды жеткізбей отыр. Енді ақшаны қайтарып береміз дейді, алайда ол 2-3 күнде түседі деп менің ақшамды өзіме кері қайтармай отыр. Менің бүткіл жоспарымды бұзып, азаматтық құқықтарымды бұзып отыр. Кол Центр операторларыда мәселені шешуге еш ниеттері жоқ. Маған ең болмағанда басқа тауар ауыстырып беруін сұрасамда, жасамай отыр.",
+      "source": "technodom_kz_gplay (2026-08-05)",
+      "true_category": "delivery_problem",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303821,
+      "true_prob": 0.294078
+    },
+    {
+      "review_id": "test_005",
+      "text": "Отырык. Заказ бердік келді дейды почтамен почта ыздеп алек болдық оданда каспий ден берген 100 есе артық",
+      "source": "temu_appstore_kz (2026-04-05)",
+      "true_category": "delivery_problem",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303851,
+      "true_prob": 0.294063
+    },
+    {
+      "review_id": "test_006",
+      "text": "ЗАКАЗ БЕРМЕҢІЗДЕР!!!. Мен бұл қосымшадан заказ берген болатынмын бірақ заказым сол күйі келген жоқ. Қосымшада жабылып қалған алып кету пункті көрсетілген және мен заказымды сол жерден алып кету керек болғанмын. Енді заказымда жоқ ақшамда жоқ. АБАЙЛАҢЫЗДАР!!!",
+      "source": "temu_appstore_kz (2026-01-31)",
+      "true_category": "delivery_problem",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303846,
+      "true_prob": 0.294065
+    },
+    {
+      "review_id": "test_007",
+      "text": "мен тапсырыс бергенмін бірақ келмеді😡 немене өтірік ш",
+      "source": "temu_kz_gplay (2026-04-19)",
+      "true_category": "delivery_problem",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303845,
+      "true_prob": 0.294072
+    },
+    {
+      "review_id": "test_008",
+      "text": "Бәрі өтірік заказ келмейді",
+      "source": "temu_kz_gplay (2026-08-07)",
+      "true_category": "delivery_problem",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303849,
+      "true_prob": 0.294071
+    },
+    {
+      "review_id": "test_009",
+      "text": "өте ұзақ , маған керек товарларды бірге ала алмадым, жеткізу жоқ, бөлек бөлек",
+      "source": "sulpak_kz_gplay (2025-01-07)",
+      "true_category": "delivery_problem",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303885,
+      "true_prob": 0.294061
+    },
+    {
+      "review_id": "test_010",
+      "text": "жақсы маркет плейс .. жеткізү қызметі біздің елге дейн жақсы., біздің елге келгеннен кейн жергілікті пошта қызметі болар пакет жыртып ашып скотчпен жабыстырып берді . бул жолы кешіргенсіп .бірақ қатаң ескертү келесі пакет осылай жыртылып скотчпен келер болса пошта қызметкерлеріне шағынданым ., өткені бундай суғанақтық қандай денгей екенін көрсетеді.",
+      "source": "temu_kz_gplay (2026-04-24)",
+      "true_category": "delivery_problem",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303822,
+      "true_prob": 0.294079
+    },
+    {
+      "review_id": "test_011",
+      "text": "Алғашқы пакет уақытында келген.Кейінгі пакеттер уақыты былай тұрсын әлі жоқ.Курерлер нашар жұмыс істейді.",
+      "source": "temu_kz_gplay (2025-03-26)",
+      "true_category": "delivery_problem",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303865,
+      "true_prob": 0.294063
+    },
+    {
+      "review_id": "test_012",
+      "text": "Жақсы, күшті заттар бірақ 15-16 күнде келеді заказ. Сол қиын",
+      "source": "temu_kz_gplay (2024-11-27)",
+      "true_category": "delivery_problem",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303882,
+      "true_prob": 0.294064
+    },
+    {
+      "review_id": "test_013",
+      "text": "Жақсы шығар мүмкін бірақ жеткізу мерзімі ұзақтау екен,отмена жасаған товар ақшасы түгел қайтарылады екен",
+      "source": "flip_kz_appstore_kz (2025-06-28)",
+      "true_category": "delivery_problem",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.30386,
+      "true_prob": 0.294064
+    },
+    {
+      "review_id": "test_014",
+      "text": "Жоқ товарлар барлығы. Заказ берілген зат уақытылы келмиді. Берілген интернет заказ келмиді. Отмена болып кетеді. Жұмыс істейтін қызметкерлердің жауап кершілігі жоқтықтан ба?",
+      "source": "technodom_appstore_kz (2026-07-18)",
+      "true_category": "delivery_problem",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303852,
+      "true_prob": 0.294065
+    },
+    {
+      "review_id": "test_015",
+      "text": "Приложениемен 2 рет заказ бердім. Бірінші заказым 139Expres-пен келу керек еді, 1,5 ай болды әлі жоқ. Телефон алмайды. Ал екінші заказды Kazpost арқылы тез алдым",
+      "source": "temu_kz_gplay (2024-06-21)",
+      "true_category": "delivery_problem",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303882,
+      "true_prob": 0.294056
+    },
+    {
+      "review_id": "test_061",
+      "text": "онша емес суретте басқа өмірде басқа.",
+      "source": "temu_kz_gplay (2026-07-31)",
+      "true_category": "wrong_item",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303849,
+      "true_prob": 0.143693
+    },
+    {
+      "review_id": "test_062",
+      "text": "тегін сыйлық деген өтірік жәй адам жинау үшін жасалған зат ище заттарың дұрыс емес кішкентай келеді екен 0жұлдыз",
+      "source": "temu_kz_gplay (2026-05-03)",
+      "true_category": "wrong_item",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303836,
+      "true_prob": 0.143697
+    },
+    {
+      "review_id": "test_063",
+      "text": "Өтірік бүкілі 🤬😡🤬😡😡🤬👎👎👎👎 Товар келгенде баска нәрсе келді",
+      "source": "temu_kz_gplay (2024-09-11)",
+      "true_category": "wrong_item",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303836,
+      "true_prob": 0.143701
+    },
+    {
+      "review_id": "test_064",
+      "text": "Сатып алмастан бұрын абай болыңдар. Тауар суреттегідей болмауы мүмкін Басқа матадан жасалғанын жіберуі де мүмкін. Өзім бірнеше рет тапсырыс бердім. Енді алмаспын дедім. Тауарды қайтаруда проблема. Әлі алған жоқ. Тему. Қолдау көрсетуге жазғанда қайтадан жазба деп жауап берді. Далаға кеткен ақшам ай. ʕ ꈍᴥꈍʔ",
+      "source": "temu_kz_gplay (2024-08-24)",
+      "true_category": "wrong_item",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303844,
+      "true_prob": 0.143692
+    },
+    {
+      "review_id": "test_065",
+      "text": "All. Заказ берген тауарларым 80%жалған келді . Бұл қосымшмен жұмыс жасаған өте тимсіз…",
+      "source": "pinduoduo_appstore_kz (2025-12-11)",
+      "true_category": "wrong_item",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303861,
+      "true_prob": 0.143683
+    },
+    {
+      "review_id": "test_066",
+      "text": "Көрсетілген сыйлықтар келмейді екен. Кейбір заттары жақсы. Кейбірі ұнамады",
+      "source": "temu_kz_gplay (2026-09-20)",
+      "true_category": "wrong_item",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303878,
+      "true_prob": 0.143675
+    },
+    {
+      "review_id": "test_091",
+      "text": "Temu приложениясы керемет тауарлары өте керемет 😻 тауарларым белгіленген күнінен ерте келеді тауарлар суретте көрсетілгендей керемет өлшеміде сай келеді рақмет 😻🔥😍",
+      "source": "temu_kz_gplay (2026-11-27)",
+      "true_category": "positive",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.30384,
+      "true_prob": 0.258399
+    },
+    {
+      "review_id": "test_092",
+      "text": "Заттары арзан сапалы керемет. ❤️‍🩹",
+      "source": "alibaba_kz_gplay (2025-07-15)",
+      "true_category": "positive",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303902,
+      "true_prob": 0.25838
+    },
+    {
+      "review_id": "test_093",
+      "text": "Барлығы ұнайды, өте керемет онлайн дүкен. 👍10/10, ыңғайлы, әрі тез",
+      "source": "flip_kz_appstore_kz (2026-01-03)",
+      "true_category": "positive",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303903,
+      "true_prob": 0.258384
+    },
+    {
+      "review_id": "test_094",
+      "text": "Қазақстандағы ең жақсы әрі ыңғайлы онлайн дүкеннің бірі. оған қоса бағалары да өте тиімді",
+      "source": "flip_kz_gplay (2026-11-14)",
+      "true_category": "positive",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303858,
+      "true_prob": 0.258394
+    },
+    {
+      "review_id": "test_095",
+      "text": "Товарлар сапалы, үнемі ұқыпты қапталынған",
+      "source": "flip_kz_gplay (2026-01-25)",
+      "true_category": "positive",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303853,
+      "true_prob": 0.258394
+    },
+    {
+      "review_id": "test_096",
+      "text": "уақытында жеткізіп береді және жеңілдіктері ұнайды , рахмет!",
+      "source": "flip_kz_gplay (2025-11-27)",
+      "true_category": "positive",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303866,
+      "true_prob": 0.25839
+    },
+    {
+      "review_id": "test_097",
+      "text": "Өте сапалы кітап! Алғаныма қуаныштымын✌️",
+      "source": "flip_kz_web (23 июля)",
+      "true_category": "positive",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303837,
+      "true_prob": 0.258389
+    },
+    {
+      "review_id": "test_098",
+      "text": "Өте жақсы туш. Маған өте ұнады. Ұсынамын👍👍. Ұсынамын",
+      "source": "gold_apple_appstore_kz (2026-03-15)",
+      "true_category": "positive",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303875,
+      "true_prob": 0.258387
+    },
+    {
+      "review_id": "test_099",
+      "text": "вау өте керемет маған каты ұнады және тыпты затар дәл сүретегыдеи бет күтымдер өте арзан ары шынаиы мен Каты куанам рахмет осы космаша ары уакытында өте тез келды колдануды ұсынам өте керек ары арзан женылдыктер өте көп мен 4 заказ бердын бары уактын да келды рахмет алда өте керемет затар келерыне сенем",
+      "source": "shein_kz_gplay (2026-08-12)",
+      "true_category": "positive",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303817,
+      "true_prob": 0.258406
+    },
+    {
+      "review_id": "test_100",
+      "text": "Тапсырысымыз уақытылы келді, көп рахмет!",
+      "source": "sulpak_kz_gplay (2026-11-06)",
+      "true_category": "positive",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303876,
+      "true_prob": 0.258386
+    },
+    {
+      "review_id": "test_101",
+      "text": "Honor құлаққаптары. Қазіргі уақытта мен үшін әдемі, ыңғайлы, қолжетімді құлаққаптарының бірі. Екінші рет алып отырмын. Оған дейін түсі басқа түсте болды. Біреуін жоғалтып алдым. Осындай қара аламын деп шештім. Керемет",
+      "source": "technodom_appstore_kz (2026-10-07)",
+      "true_category": "positive",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303849,
+      "true_prob": 0.258396
+    },
+    {
+      "review_id": "test_102",
+      "text": "Фен ұнады 👍 Қуаты жақсы, шашты тез кептіреді. Қолдануға ыңғайлы, өзі жеңіл әрі қатты шуламайды. Сапасы да жақсы екен, алғаныма ризамын. Бағасына лайық 👍 Ұсынамын!",
+      "source": "technodom_appstore_kz (2026-08-21)",
+      "true_category": "positive",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303861,
+      "true_prob": 0.258394
+    },
+    {
+      "review_id": "test_103",
+      "text": "❤️. Сапалы әрі сенімді! Барлық техниканы технодомнан аламыз. Ұзақ жыл қызмет етеді!🙂👍🏻",
+      "source": "technodom_appstore_kz (2025-10-28)",
+      "true_category": "positive",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.30386,
+      "true_prob": 0.258393
+    },
+    {
+      "review_id": "test_104",
+      "text": "Ең жоғары сападағы техника, құрал жабдықтармен өзіңізге және үйге қажатті нәрселерді барлығын осы жерден таба алдым! Керемет, саудаларыңызға сәттілік! Ойлайн сатып алу өте қолайлы әрі тиімді👍",
+      "source": "technodom_kz_gplay (2025-03-17)",
+      "true_category": "positive",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303844,
+      "true_prob": 0.258398
+    },
+    {
+      "review_id": "test_105",
+      "text": "Тему заттары сапалы әрі бағасы қолжетімді, заттар тез әрі бүлінбей келді жаксы оралған, курьерге рахмет заттымды жеткізді, бәрі ойдағыдай ұнады заттар😍😍😍☺️Тему көп көп рахмет ☺️саудаларыныз жүре берсін ☺️қуаныштымын Тему заттары көнілімнен шықты, ұнады ☺️",
+      "source": "temu_kz_gplay (2025-03-28)",
+      "true_category": "positive",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303858,
+      "true_prob": 0.258397
+    },
+    {
+      "review_id": "test_106",
+      "text": "Барлық затым түгел және өлшемге сай келді. Әрі арзан, әрі сапалы. Темудан заказ беруге болатынына көзім жетті. Өзіме ұнады.",
+      "source": "temu_kz_gplay (2024-09-06)",
+      "true_category": "positive",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303895,
+      "true_prob": 0.258388
+    }
+  ],
+  "ru": [
+    {
+      "review_id": "test_020",
+      "text": "Потеряли товар. Больше никогда не буду заказывать из тему… Мой товар потеряли на пвз озона в городе Астана, они сказали что они оборвали контракт с кимиго с ноября, но приложении тему показывает что она именно там, поддержка не отвечает днями.. Короче просто кринж, перехожу в пиндуодуо",
+      "source": "temu_appstore_kz (2026-11-24)",
+      "true_category": "delivery_problem",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303976,
+      "true_prob": 0.294075
+    },
+    {
+      "review_id": "test_021",
+      "text": "Лучше не заказывайте. Заказл товар, прошло более2 месяцев, посылки нету, возврат денег нету, kimigo курьерская служба прямо говорит что не знаю где посылка. Мошенники!!!",
+      "source": "temu_appstore_kz (2026-10-22)",
+      "true_category": "delivery_problem",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303817,
+      "true_prob": 0.294096
+    },
+    {
+      "review_id": "test_022",
+      "text": "Проблема с доставкой, посылку не дают. Не доставили посылку в пункт выдачи заказов но в приложении пишет что уже доставлено и можно забрать хотя это не так",
+      "source": "temu_appstore_kz (2026-10-02)",
+      "true_category": "delivery_problem",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303972,
+      "true_prob": 0.294091
+    },
+    {
+      "review_id": "test_023",
+      "text": "Ужасно, посылку еще не доставили, но в приложениях уже отметили что доставка выполнена успешно….",
+      "source": "temu_appstore_kz (2026-09-12)",
+      "true_category": "delivery_problem",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.304058,
+      "true_prob": 0.294057
+    },
+    {
+      "review_id": "test_024",
+      "text": "Очень плохо. Мало того, что отменяют заказы, так еще и постоянно переносят доставку",
+      "source": "ozon_appstore_kz (2026-12-04)",
+      "true_category": "delivery_problem",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.304202,
+      "true_prob": 0.294054
+    },
+    {
+      "review_id": "test_025",
+      "text": "Доставка долгая ужасная. Логистика всегда отстает почему нельзя все силы бросить на это?? На 6-7 дней отстает у всех маркетплейсов проблема с этим",
+      "source": "ozon_appstore_kz (2026-12-04)",
+      "true_category": "delivery_problem",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303998,
+      "true_prob": 0.294053
+    },
+    {
+      "review_id": "test_026",
+      "text": "Ужас. Доставка ухудшилась в разы, то задержка, то вовсе отменяют, поддержка тоже конкретики дать не может по поводу заказов",
+      "source": "ozon_appstore_kz (2026-11-22)",
+      "true_category": "delivery_problem",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.304159,
+      "true_prob": 0.294089
+    },
+    {
+      "review_id": "test_027",
+      "text": "Долгая доставка. У меня заказ месяц уже не приходит. Он пишет что заказ должен пройти 6 ноября. НО ОН ДОЛЖЕН БЫЛ ПРИЙТИ ЕЩЕ 18 ОКТЯБРЯ",
+      "source": "ozon_appstore_kz (2026-10-28)",
+      "true_category": "delivery_problem",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303999,
+      "true_prob": 0.294048
+    },
+    {
+      "review_id": "test_028",
+      "text": "Отвратительный сервис. Проще дождаться доставки с Китая, чет от наших же поставщиков. Доставка месяц шла…",
+      "source": "flip_kz_appstore_kz (2025-09-02)",
+      "true_category": "delivery_problem",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.304007,
+      "true_prob": 0.294041
+    },
+    {
+      "review_id": "test_029",
+      "text": "Долгая доставка. Сделал заказ на 30.000 в 13:00. Ближайшее время доставки было 17:00-19:00. В итоге время 20:40, так и не доставили. Ужасный сервис",
+      "source": "arbuz_kz_appstore_kz (2025-10-03)",
+      "true_category": "delivery_problem",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.304057,
+      "true_prob": 0.294068
+    },
+    {
+      "review_id": "test_030",
+      "text": "Когда то был нормальный сервис, но сейчас в плане доставки это какой то ужас, курьерская служба вообще не работает, не можете доставлять - убирайте эту услугу! Что это за курьеры у вас — которые получили заказ и не доставили? И даже не позвонили. Прям вот премиум сервис",
+      "source": "lamoda_appstore_kz (2025-04-26)",
+      "true_category": "delivery_problem",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303907,
+      "true_prob": 0.294086
+    },
+    {
+      "review_id": "test_067",
+      "text": "Доставка. Часто привозят не тот товар, сроки задерживаются. Я могу пойти навстречу и понять разовую ситуацию, но это происходит очень часто. Сервис по большей части разочаровал, буду переходить к другим",
+      "source": "ozon_appstore_kz (2026-11-11)",
+      "true_category": "wrong_item",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303886,
+      "true_prob": 0.143663
+    },
+    {
+      "review_id": "test_068",
+      "text": "Очень много не тех товаров. Очень часто стали приходить не те товары. Товары из Китая. Очень долго идет. Вместо нужных товаров кладут совсем не те",
+      "source": "ozon_appstore_kz (2026-10-16)",
+      "true_category": "wrong_item",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303969,
+      "true_prob": 0.143579
+    },
+    {
+      "review_id": "test_069",
+      "text": "Часто приходят товары не соответствующие описанию или низкого качества. К сожалению отзывы с низкой оценкой не публикуются. Покрываются не добросовестные продавцы. Поэтому магазин наполнен ненужным хламом. Конечно есть хорошие товары. Но из за опасения что придет не тот товар больше здесь заказывать не буду.",
+      "source": "aliexpress_appstore_kz (2026-06-25)",
+      "true_category": "wrong_item",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303725,
+      "true_prob": 0.143751
+    },
+    {
+      "review_id": "test_070",
+      "text": "Споры в пользу продавцов присылающих не тот товар просто отвратительны. Не нужны покупатели, так чтобы их у вас не стало совсем. Как то так.",
+      "source": "aliexpress_appstore_kz (2026-05-20)",
+      "true_category": "wrong_item",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.304056,
+      "true_prob": 0.143509
+    },
+    {
+      "review_id": "test_071",
+      "text": "Сервис поддерживает селлеров-мошенников. Приобретен товар, вместо него отправлен совершенно другой. Возврат в Китай стоит в 4 раза дороже, чем сам товар. При этом селлер скамер продолжает работать при содействии Озон. Поддержка претензии игнорирует",
+      "source": "ozon_appstore_kz (2026-08-19)",
+      "true_category": "wrong_item",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303975,
+      "true_prob": 0.143589
+    },
+    {
+      "review_id": "test_072",
+      "text": "Недобросовестные продавцы. Продавец отправил не тот товар. Для возврата нужно отправлять посылку за свой счет, а стоимость доставки превышает стоимость товара. Получается что ошибка продавца оплачивается покупателем. Чат с поддержкой непобедим, там бот дальше ненужных вопросов не пропускает 😡",
+      "source": "ozon_appstore_kz (2026-07-29)",
+      "true_category": "wrong_item",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303769,
+      "true_prob": 0.143729
+    },
+    {
+      "review_id": "test_073",
+      "text": "Обман покупателей. Меня как покупателя тут обманули. Прислали не тот товар, заметил только после вскрытия, при вскрытии он возврату не подлежит. Деньги не вернули",
+      "source": "ozon_appstore_kz (2026-04-26)",
+      "true_category": "wrong_item",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.304206,
+      "true_prob": 0.143383
+    },
+    {
+      "review_id": "test_074",
+      "text": "Не советую. Привезли частично чужой заказ. Детское питание перепутали с замороженной рыбой. Я была занята, принял супруг. Курьер быстро оставил пакеты и ушел. Невозможно дозвониться в службу поддержки, в вотсапе не отвечают. Первый раз такую долгую службу поддержки вижу. Контактов курьера не нашла",
+      "source": "arbuz_kz_appstore_kz (2024-05-08)",
+      "true_category": "wrong_item",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303959,
+      "true_prob": 0.143604
+    },
+    {
+      "review_id": "test_075",
+      "text": "Часто товар не соответствует описанию и размеру.",
+      "source": "temu_kz_gplay (2026-12-10)",
+      "true_category": "wrong_item",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303926,
+      "true_prob": 0.14362
+    },
+    {
+      "review_id": "test_076",
+      "text": "Ассортииент убогий, первый косяк был когда не доложили товар и 10 дней я бегала за ними, чтобы вернули деньги. 2 - привезли хумус с плесенью, тоже писала, звонила везде, ждала возврата денег, там хоть промокод дали, 3 - гнилые киви. удаляю приложение, и точка.",
+      "source": "arbuz_kz_gplay (2026-01-12)",
+      "true_category": "wrong_item",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.30403,
+      "true_prob": 0.14355
+    },
+    {
+      "review_id": "test_077",
+      "text": "не качественный товар, вместо одного товара пришел другой, и отказаться можно только отправить за свой счет обратно. А стоимость возврата такая же как и стоимость товара. ПРИ ОТКАЗЕ ОТ ВОЗВРАТА ЗА МОЙ СЧЕТ , закрывают спор и оставляют товар как заказанный мной . МОШЕННИКИ Никогда не пользуйтесь Алиэкспресс",
+      "source": "aliexpress_kz_gplay (2026-12-17)",
+      "true_category": "wrong_item",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303774,
+      "true_prob": 0.143739
+    },
+    {
+      "review_id": "test_078",
+      "text": "не соответствует описанию и характеристикам. эти накладки не для Ярис",
+      "source": "aliexpress_kz_gplay (2026-12-16)",
+      "true_category": "wrong_item",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303921,
+      "true_prob": 0.14362
+    },
+    {
+      "review_id": "test_079",
+      "text": "колонка пришла не та,я заказывал чарджет ,а пришла флип!!!Продавец сразу после заказа удалил карточку товара и мне даже не пожаловаться!!!Ужас",
+      "source": "aliexpress_kz_gplay (2026-12-16)",
+      "true_category": "wrong_item",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303925,
+      "true_prob": 0.143632
+    },
+    {
+      "review_id": "test_080",
+      "text": "Заказ пришел без 10 шт позиций не хватает . на",
+      "source": "aliexpress_kz_gplay (2026-12-07)",
+      "true_category": "wrong_item",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.304092,
+      "true_prob": 0.143468
+    },
+    {
+      "review_id": "test_081",
+      "text": "размер маломерка, не подошли, мех тонкий, демисезонный, адрес получения перепутали и пришлось бегать по почтам искать, все плохо. Штрих код выслали и наши почты его не прочитали. первый раз сталкиваюсь с такой глупой ситуацией.",
+      "source": "aliexpress_kz_gplay (2026-12-07)",
+      "true_category": "wrong_item",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303848,
+      "true_prob": 0.143677
+    },
+    {
+      "review_id": "test_082",
+      "text": "Не советую пользоваться этой интернет-площадка электронной торговли, заказал один товар, пришел другой. На AliExpress в такой же ситуации деньги вернули в полном объем, а Joom нет.",
+      "source": "joom_kz_gplay (2026-12-06)",
+      "true_category": "wrong_item",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.30417,
+      "true_prob": 0.143438
+    },
+    {
+      "review_id": "test_083",
+      "text": "Служба поддержки работает плохо. Часто игнорирует вопросы..Блокируют аккаунт. Что касается товара..Часто бывает такое что приходит не тот заказ. меня заблокировали в службе поддержки приложения .Прислали снова не тот товар..",
+      "source": "joom_kz_gplay (2026-08-06)",
+      "true_category": "wrong_item",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303937,
+      "true_prob": 0.143632
+    },
+    {
+      "review_id": "test_084",
+      "text": "пошив аккуратный размер не соответствует. На мой 85В большой. И упаковка была вскрыта,хотя бельё возврату не подлежит,ощущение, что кто то померил и положил обратно Зря взяла,надо было вернуть в пункте сразу до оплаты",
+      "source": "flip_kz_web (9 августа 2025)",
+      "true_category": "wrong_item",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303995,
+      "true_prob": 0.14356
+    },
+    {
+      "review_id": "test_085",
+      "text": "отправили не тот товар и не сказали до получение про пересорт",
+      "source": "flip_kz_gplay (2026-11-12)",
+      "true_category": "wrong_item",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303832,
+      "true_prob": 0.143706
+    },
+    {
+      "review_id": "test_086",
+      "text": "Шарлатаны. Очень назойливое приложение, товары низкого качества . Несколько раз приходило совсем не то что указано в приложении. Игра ферма вообще «лохотрон» - не вздумайте играть в это го…. Из нескольких покупок , только пара вещей пригодилась",
+      "source": "temu_appstore_kz (2026-02-17)",
+      "true_category": "wrong_item",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303904,
+      "true_prob": 0.143652
+    },
+    {
+      "review_id": "test_087",
+      "text": "Поддержка не работает. Прислали чужой испорченный заказ, блокируют возврат, поддержка отвечает какую-то чушь скриптами. Деньги потеряны. Вы же были стандартом качества в российском екоме, как до такого можно было скатиться?",
+      "source": "ozon_appstore_kz (2026-04-22)",
+      "true_category": "wrong_item",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303843,
+      "true_prob": 0.143648
+    },
+    {
+      "review_id": "test_088",
+      "text": "Китайцы мошенники отправляют товар бракованный и не соотвествующий описанию и потом говорят вернуть в Китай а вернуть стоит в 100 раз дороже чем товар мошенники",
+      "source": "pinduoduo_appstore_kz (2025-06-04)",
+      "true_category": "wrong_item",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303972,
+      "true_prob": 0.143575
+    },
+    {
+      "review_id": "test_089",
+      "text": "Озон просто кошмарное приложение. Не заказывайте нифига все равно приедит не то еще и нужно будет на почту отправлять в китай деньги сами все заплатите. Приезжает не то что заказываешь качество фигня еще полностью неудобно. Вб намного намного лучше. Еще и едит целый месяц",
+      "source": "ozon_appstore_kz (2026-11-23)",
+      "true_category": "wrong_item",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303781,
+      "true_prob": 0.143717
+    },
+    {
+      "review_id": "test_090",
+      "text": "упаковка оказался пустым, я его вскрывал дома. Назад хочу отменить заказ, говорят что без товара которого нету нельзя. в итоге сам виноват, при получении не отходя от кассы надо оказывается упаковку открывать и проверять. Ладно",
+      "source": "ozon_kz_gplay (2026-01-14)",
+      "true_category": "wrong_item",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.304122,
+      "true_prob": 0.143476
+    },
+    {
+      "review_id": "test_114",
+      "text": "тему 👍🏽👍🏽👍🏽. Раньше не доверял в Temu, так как знакомые не советовальи. Попробовал заказать. Заказал и остался доволным покупке. Доставили раньше чем ожидал. И тавар купленный качественный.👍🏽👍🏽👍🏽",
+      "source": "temu_appstore_kz (2026-11-18)",
+      "true_category": "positive",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.304115,
+      "true_prob": 0.258349
+    },
+    {
+      "review_id": "test_115",
+      "text": "Любимое приложение. Спасибо тему за качественные товары и приятные подарки ❤️",
+      "source": "temu_appstore_kz (2026-10-22)",
+      "true_category": "positive",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.304017,
+      "true_prob": 0.258364
+    },
+    {
+      "review_id": "test_116",
+      "text": "Салют. Приложение TEMU очень необычное и классное! Такого нигде нет! Цены смешные, товары как на картинке, доставка в Алматы быстрая через Kimigo. Интерфейс удобный, все понятно. Очень много скидок и игр где можно выиграть. Я в шоке от такого магазина, всем советую! Это находка!",
+      "source": "temu_appstore_kz (2026-09-17)",
+      "true_category": "positive",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303734,
+      "true_prob": 0.258405
+    },
+    {
+      "review_id": "test_117",
+      "text": "Спасибо за ваш труд. Мне очень понравилось заказывать на тему Потому что приходит то что заказала И мне хочется сказать спасибо большое Тему за качество одежды и то что заказывала С вами можно сотрудничать долго Спасибо за то что поддерживаете своих клиентов Низкий поклон вам и всем вашим сотрудникам",
+      "source": "temu_appstore_kz (2026-09-16)",
+      "true_category": "positive",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303816,
+      "true_prob": 0.258393
+    },
+    {
+      "review_id": "test_118",
+      "text": "Спасибо. Давно имею дело с вами: ни разу не подвели, все покупки отличного вида и качества и цены. И все можно найти. Особенно приятно, что не удаляете или обнуляете аккаунт: даже если годами не заходила. Вернешься, а меня ждут🙏",
+      "source": "flip_kz_appstore_kz (2026-03-21)",
+      "true_category": "positive",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303935,
+      "true_prob": 0.258385
+    },
+    {
+      "review_id": "test_119",
+      "text": "Отзыв. Хороший магазин всегда все во время и отлично упаковано хорошо",
+      "source": "flip_kz_appstore_kz (2026-03-18)",
+      "true_category": "positive",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303994,
+      "true_prob": 0.258371
+    },
+    {
+      "review_id": "test_120",
+      "text": "Покупала посуду. Посуда супер очень качественный товар рекомендую",
+      "source": "technodom_appstore_kz (2026-12-08)",
+      "true_category": "positive",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303933,
+      "true_prob": 0.258374
+    }
+  ],
+  "mixed": [
+    {
+      "review_id": "test_016",
+      "text": "👎🏻. Доставка заказ берген ем, 5 күн болды әкелмеді. Операторлар бос емес 24 сағат, чатботтар бір дүниені қайталай береді! Никому не советую технодом!",
+      "source": "technodom_appstore_kz (2026-02-11)",
+      "true_category": "delivery_problem",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303886,
+      "true_prob": 0.294059
+    },
+    {
+      "review_id": "test_017",
+      "text": "заказ бергеннен кейін 1 ай уақыт ішінде затыңыз пунктқа келмесе 800 тенге қайтарамыз дейді , енді айтқан күнге 5 күн қалғанда пунктқа келді алып кетіңіз дейді , пунктқа барсам әлі жолда дейді , сонда Аллаһ сақтасын мына жердеде өтірік тарап кеткенба ?! 15 кун доставка деп 25 кун болды и то складтан шыккан күннен бастап есептейді ! темудан заказ бермеспін құрысын суайттар",
+      "source": "temu_kz_gplay (2026-12-09)",
+      "true_category": "delivery_problem",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303768,
+      "true_prob": 0.294112
+    },
+    {
+      "review_id": "test_018",
+      "text": "басында жақсы еді,қазір доставкасы долга и товарлар жоғалып кетеді",
+      "source": "temu_kz_gplay (2026-12-10)",
+      "true_category": "delivery_problem",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303869,
+      "true_prob": 0.294068
+    },
+    {
+      "review_id": "test_019",
+      "text": "Кушты приложения да бырак быр минусы барше,тегін подарка таңдайтын кезде тандайс брак барыбыр 4000тг төлеу керек боласн,а ещё заказ 2айда быр келет.Ужс!",
+      "source": "temu_kz_gplay (2026-06-24)",
+      "true_category": "delivery_problem",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303886,
+      "true_prob": 0.294066
+    },
+    {
+      "review_id": "test_107",
+      "text": "Керемет шығарма! Осы кітапты оқып аяқтадым, “Тайная комната” мен “ Узник азкабана” онлайн оқып жатырмын, осы флиптан Кубок огня бөлімін заказ бердім",
+      "source": "flip_kz_web (17 декабря)",
+      "true_category": "positive",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303884,
+      "true_prob": 0.25839
+    },
+    {
+      "review_id": "test_108",
+      "text": "Спасибо ЗЯ. Өте ыңғайлы әрі тиімді сауда жасау! Ал жеңілдіктер придоженияда әрдайым вообщем керемет!!!",
+      "source": "gold_apple_appstore_kz (2026-05-26)",
+      "true_category": "positive",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303836,
+      "true_prob": 0.258398
+    },
+    {
+      "review_id": "test_109",
+      "text": "Озон маған ұнайды.Рекомендую.Доставляет быстро даже раньше срока.Озон супер.",
+      "source": "ozon_kz_gplay (2024-07-04)",
+      "true_category": "positive",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303887,
+      "true_prob": 0.258386
+    },
+    {
+      "review_id": "test_110",
+      "text": "Удобно и быстро. Бәрін тез оформить етіп берді. Рахмет Технодом. Істеріңізге Алла берекет берсін",
+      "source": "technodom_appstore_kz (2026-06-30)",
+      "true_category": "positive",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303877,
+      "true_prob": 0.258389
+    },
+    {
+      "review_id": "test_111",
+      "text": "Ең мықты продовец жылдам әрі оңай покупка. Ең жақсы сотрудник",
+      "source": "technodom_appstore_kz (2025-06-06)",
+      "true_category": "positive",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303858,
+      "true_prob": 0.25839
+    },
+    {
+      "review_id": "test_112",
+      "text": "Temu өте кушти бесплатно доставкасы бар кушти",
+      "source": "temu_kz_gplay (2026-10-22)",
+      "true_category": "positive",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303837,
+      "true_prob": 0.258395
+    },
+    {
+      "review_id": "test_113",
+      "text": "оте жаксы удобно рахмет",
+      "source": "sulpak_kz_gplay (2025-04-07)",
+      "true_category": "positive",
+      "predicted_category": "quality_problem",
+      "predicted_prob": 0.303878,
+      "true_prob": 0.258382
+    }
+  ]
+}

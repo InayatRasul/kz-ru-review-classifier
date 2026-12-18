@@ -10,6 +10,8 @@ from review_classifier.data import ReviewRecord, save_reviews_csv
 from review_classifier.evaluate import (
     aggregate_multi_seed,
     evaluate_predictions,
+    extract_errors_by_language,
+    generate_report_figures,
     load_predictions_csv,
     save_predictions_csv,
 )
@@ -149,3 +151,52 @@ def test_predictions_csv_roundtrip_and_end_to_end_experiment_runner(tmp_path: Pa
     rt_path = tmp_path / "roundtrip.csv"
     save_predictions_csv(loaded_preds, rt_path)
     assert load_predictions_csv(rt_path) == loaded_preds
+
+
+def test_extract_errors_by_language_and_generate_report_figures_from_saved_files(
+    tmp_path: Path,
+) -> None:
+    reviews = {
+        "r1": ReviewRecord("r1", "Тапсырыс кешігіп келді өте ұзақ", "delivery_problem", "kk", "src_kk"),
+        "r2": ReviewRecord("r2", "Прислали другой товар вместо заказанного", "wrong_item", "ru", "src_ru"),
+        "r3": ReviewRecord("r3", "Товар жақсы но доставка 10 дней", "delivery_problem", "mixed", "src_mx"),
+        "r4": ReviewRecord("r4", "Отличный товар рекомендую всем покупателям", "positive", "ru", "src_ru"),
+    }
+    preds = [
+        _pred("r1", "delivery_problem", "positive", "kk"),
+        _pred("r2", "wrong_item", "quality_problem", "ru"),
+        _pred("r3", "delivery_problem", "positive", "mixed"),
+        _pred("r4", "positive", "positive", "ru"),
+    ]
+
+    grouped = extract_errors_by_language(preds, reviews)
+    assert [e["review_id"] for e in grouped["kk"]] == ["r1"]
+    assert [e["review_id"] for e in grouped["ru"]] == ["r2"]
+    assert [e["review_id"] for e in grouped["mixed"]] == ["r3"]
+    assert grouped["kk"][0]["text"] == reviews["r1"].text
+    assert grouped["ru"][0]["predicted_category"] == "quality_problem"
+
+    # Generate loss curve and confusion matrix figures purely from saved files
+    histories_dir = tmp_path / "experiments"
+    histories_dir.mkdir(parents=True)
+    for run_id in (
+        "lstm_scratch_seed42",
+        "distilbert_finetuned_seed42",
+        "distilbert_high_lr_seed42",
+    ):
+        (histories_dir / f"history_{run_id}.json").write_text(
+            json.dumps({"train_losses": [1.3, 0.8], "val_losses": [1.2, 0.9]}),
+            encoding="utf-8",
+        )
+
+    per_run = {
+        "lstm_scratch_seed42": evaluate_predictions(preds),
+        "distilbert_finetuned_seed42": evaluate_predictions(preds),
+    }
+    figures_dir = tmp_path / "figures"
+    written = generate_report_figures(per_run, histories_dir, figures_dir)
+    expected_names = {"loss_curves.png", "cm_distilbert_seed42.png", "cm_lstm_seed42.png"}
+    assert {p.name for p in written} == expected_names
+    for png in written:
+        assert png.exists() and png.stat().st_size > 1000
+        assert png.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"
