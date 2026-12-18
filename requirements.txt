@@ -1,0 +1,11 @@
+# Runtime dependencies (pinned for reproducibility)
+# Note: On Google Colab GPU, torch with CUDA is preinstalled; locally install CPU torch.
+torch==2.6.0
+transformers==4.49.0
+scikit-learn==1.6.1
+pandas==2.2.3
+numpy==2.2.3
+matplotlib==3.10.0
+requests==2.32.3
+beautifulsoup4==4.13.3
+zstandard==0.23.0

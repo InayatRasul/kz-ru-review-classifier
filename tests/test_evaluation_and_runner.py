@@ -1,0 +1,151 @@
+from __future__ import annotations
+
+import csv
+import json
+from pathlib import Path
+
+import pytest
+
+from review_classifier.data import ReviewRecord, save_reviews_csv
+from review_classifier.evaluate import (
+    aggregate_multi_seed,
+    evaluate_predictions,
+    load_predictions_csv,
+    save_predictions_csv,
+)
+from review_classifier.models.base import PredictionResult
+from review_classifier.run_experiment import run_single_experiment
+
+
+def _pred(rid: str, true_cat: str, pred_cat: str, lang: str) -> PredictionResult:
+    probs = {c: 0.05 for c in ("delivery_problem", "quality_problem", "wrong_item", "positive")}
+    probs[pred_cat] = 0.85
+    return PredictionResult(
+        review_id=rid,
+        true_category=true_cat,
+        predicted_category=pred_cat,
+        language_group=lang,
+        probabilities=probs,
+    )
+
+
+def test_evaluate_predictions_matches_hand_worked_metrics_and_suppresses_small_language_groups() -> None:
+    # Worked 4-sample example:
+    # accuracy = 3/4 = 0.75
+    # F1: delivery=1.0, quality=2/3, wrong_item=0.0, positive=1.0 -> macro_f1 = 2/3
+    worked = [
+        _pred("1", "delivery_problem", "delivery_problem", "ru"),
+        _pred("2", "quality_problem", "quality_problem", "ru"),
+        _pred("3", "wrong_item", "quality_problem", "mixed"),
+        _pred("4", "positive", "positive", "mixed"),
+    ]
+    res = evaluate_predictions(worked, min_group_size=20)
+    assert res["accuracy"] == pytest.approx(0.75, abs=1e-6)
+    assert res["macro_f1"] == pytest.approx(2.0 / 3.0, abs=1e-6)
+    assert res["confusion_matrix"] == [
+        [1, 0, 0, 0],
+        [0, 1, 0, 0],
+        [0, 1, 0, 0],
+        [0, 0, 0, 1],
+    ]
+    # Both ru (2) and mixed (2) are < 20 -> numeric score suppressed, examples provided
+    assert res["by_language_group"]["mixed"]["count"] == 2
+    assert res["by_language_group"]["mixed"]["score_suppressed"] is True
+    assert res["by_language_group"]["mixed"]["macro_f1"] is None
+    assert len(res["by_language_group"]["mixed"]["examples"]) == 2
+
+    # 20 kk predictions -> score MUST be quoted
+    twenty_kk = [
+        _pred(f"k{i}", "positive", "positive", "kk") for i in range(20)
+    ] + [
+        _pred(f"m{i}", "wrong_item", "positive", "mixed") for i in range(3)
+    ]
+    res2 = evaluate_predictions(twenty_kk, min_group_size=20)
+    assert res2["by_language_group"]["kk"]["score_suppressed"] is False
+    assert res2["by_language_group"]["kk"]["macro_f1"] == pytest.approx(1.0, abs=1e-6)
+    assert res2["by_language_group"]["mixed"]["score_suppressed"] is True
+
+
+def test_aggregate_multi_seed_matches_worked_mean_and_std() -> None:
+    summary = aggregate_multi_seed([0.70, 0.80, 0.90])
+    assert summary["mean"] == pytest.approx(0.80, abs=1e-6)
+    assert summary["std"] == pytest.approx(0.10, abs=1e-6)
+    assert summary["n"] == 3
+
+
+def test_predictions_csv_roundtrip_and_end_to_end_experiment_runner(tmp_path: Path) -> None:
+    data_dir = tmp_path / "data"
+    train = [
+        ReviewRecord("tr1", "Доставка очень долгая курьер опоздал на неделю", "delivery_problem", "ru", "wb"),
+        ReviewRecord("tr2", "Тапсырыс бір апта кешігіп келді курьер жоқ", "delivery_problem", "kk", "kaz"),
+        ReviewRecord("tr3", "Товар сломанный дефект корпус треснул сразу после покупки", "quality_problem", "ru", "wb"),
+        ReviewRecord("tr4", "Сапасы өте нашар бір күнде сынып қалды жарамсыз", "quality_problem", "kk", "kaz"),
+        ReviewRecord("tr5", "Прислали другой цвет и неправильный размер вместо заказанного", "wrong_item", "ru", "wb"),
+        ReviewRecord("tr6", "Басқа тауар келді өлшемі дұрыс емес қате жіберген", "wrong_item", "kk", "kaz"),
+        ReviewRecord("tr7", "Отличный качественный товар рекомендую всем покупателям спасибо", "positive", "ru", "wb"),
+        ReviewRecord("tr8", "Керемет сапалы тауар бәрі ұнады көп рахмет сіздерге", "positive", "kk", "kaz"),
+    ]
+    val = [
+        ReviewRecord("v1", "Доставка опоздала курьер не приехал", "delivery_problem", "ru", "wb"),
+        ReviewRecord("v2", "Товар сломанный качество плохое сразу треснул", "quality_problem", "ru", "wb"),
+        ReviewRecord("v3", "Прислали другой размер ошибочный товар", "wrong_item", "ru", "wb"),
+        ReviewRecord("v4", "Отличный товар рекомендую спасибо большое", "positive", "ru", "wb"),
+    ]
+    test = [
+        ReviewRecord("te1", "Доставка долгая очень курьер опоздал на два дня", "delivery_problem", "ru", "flip"),
+        ReviewRecord("te2", "Товар жақсы но доставка кешігіп келді", "delivery_problem", "mixed", "flip"),
+        ReviewRecord("te3", "Сапасы нашар бір күнде сынып қалды", "quality_problem", "kk", "flip"),
+        ReviewRecord("te4", "Отличный качественный товар рекомендую всем", "positive", "ru", "flip"),
+    ]
+    save_reviews_csv(train, data_dir / "train.csv")
+    save_reviews_csv(val, data_dir / "val.csv")
+    save_reviews_csv(test, data_dir / "test.csv")
+
+    pred_path = tmp_path / "predictions" / "lstm_scratch_seed42.csv"
+    hist_path = tmp_path / "experiments" / "history_lstm_scratch_seed42.json"
+    log_path = tmp_path / "experiments" / "experiment_log.csv"
+    ckpt_dir = tmp_path / "checkpoints" / "lstm_scratch_seed42"
+
+    row = run_single_experiment(
+        model_name="lstm_scratch",
+        seed=42,
+        train_path=data_dir / "train.csv",
+        val_path=data_dir / "val.csv",
+        test_path=data_dir / "test.csv",
+        predictions_path=pred_path,
+        history_path=hist_path,
+        log_path=log_path,
+        checkpoint_dir=ckpt_dir,
+        epochs=2,
+        batch_size=4,
+    )
+
+    assert pred_path.exists()
+    assert hist_path.exists()
+    assert log_path.exists()
+    assert ckpt_dir.exists()
+
+    # Recomputing metrics from saved predictions must match logged numbers exactly
+    loaded_preds = load_predictions_csv(pred_path)
+    recomputed = evaluate_predictions(loaded_preds)
+    assert recomputed["macro_f1"] == pytest.approx(float(row["test_macro_f1"]), abs=1e-6)
+    assert recomputed["accuracy"] == pytest.approx(float(row["test_accuracy"]), abs=1e-6)
+
+    # Loss history must contain 2 epochs
+    hist = json.loads(hist_path.read_text(encoding="utf-8"))
+    assert len(hist["train_losses"]) == 2
+    assert len(hist["val_losses"]) == 2
+
+    # Experiment log CSV must record required reproducibility fields
+    with log_path.open("r", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 1
+    assert rows[0]["model"] == "lstm_scratch"
+    assert rows[0]["seed"] == "42"
+    assert rows[0]["status"] == "ok"
+    assert rows[0]["torch_version"] != ""
+
+    # Predictions CSV save/load round-trip check
+    rt_path = tmp_path / "roundtrip.csv"
+    save_predictions_csv(loaded_preds, rt_path)
+    assert load_predictions_csv(rt_path) == loaded_preds

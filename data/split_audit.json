@@ -1,0 +1,31 @@
+{
+  "total_input": 1000,
+  "kept_total": 995,
+  "train_size": 795,
+  "val_size": 200,
+  "dropped_short": 0,
+  "dropped_test_overlap": 0,
+  "dropped_pool_duplicates": 5,
+  "train_by_category": {
+    "positive": 200,
+    "quality_problem": 198,
+    "delivery_problem": 198,
+    "wrong_item": 199
+  },
+  "val_by_category": {
+    "positive": 50,
+    "wrong_item": 48,
+    "quality_problem": 51,
+    "delivery_problem": 51
+  },
+  "train_by_language_group": {
+    "mixed": 32,
+    "kk": 312,
+    "ru": 451
+  },
+  "val_by_language_group": {
+    "kk": 78,
+    "ru": 113,
+    "mixed": 9
+  }
+}
