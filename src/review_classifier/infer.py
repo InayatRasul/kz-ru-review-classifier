@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from collections.abc import Sequence
 import json
 from pathlib import Path
 from typing import Any
@@ -24,26 +25,46 @@ def load_classifier(checkpoint_dir: Path, device: str = "cpu") -> ReviewClassifi
     raise ValueError(f"Unknown saved model_type: {model_type}")
 
 
+def predict_reviews(
+    classifier: ReviewClassifier,
+    texts: Sequence[str],
+    confidence_threshold: float = 0.75,
+) -> list[dict[str, Any]]:
+    """Classify one or more unlabeled Reviews with an already-loaded classifier."""
+    records = [
+        ReviewRecord(
+            review_id=f"demo_{idx}",
+            text=text,
+            category="positive",
+            language_group="mixed",
+            source="demo",
+        )
+        for idx, text in enumerate(texts, start=1)
+    ]
+    outputs: list[dict[str, Any]] = []
+    for rec, pred in zip(records, classifier.predict(records), strict=True):
+        top_prob = pred.probabilities[pred.predicted_category]
+        outputs.append(
+            {
+                "text": rec.text,
+                "predicted_category": pred.predicted_category,
+                "confidence": top_prob,
+                "routing": "auto_route" if top_prob >= confidence_threshold else "human_review",
+                "probabilities": pred.probabilities,
+            }
+        )
+    return outputs
+
+
 def predict_single_review(
     checkpoint_dir: Path,
     text: str,
     device: str = "cpu",
+    confidence_threshold: float = 0.75,
 ) -> dict[str, Any]:
     """Run local inference on one new Kazakh, Russian, or mixed Review."""
     classifier = load_classifier(checkpoint_dir, device=device)
-    dummy = ReviewRecord(
-        review_id="demo",
-        text=text,
-        category="positive",
-        language_group="mixed",
-        source="demo",
-    )
-    pred = classifier.predict([dummy])[0]
-    return {
-        "text": text,
-        "predicted_category": pred.predicted_category,
-        "probabilities": pred.probabilities,
-    }
+    return predict_reviews(classifier, [text], confidence_threshold=confidence_threshold)[0]
 
 
 def main() -> None:

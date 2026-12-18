@@ -145,6 +145,45 @@ def aggregate_multi_seed(values: Sequence[float]) -> dict[str, float | int]:
     return {"n": n, "mean": mean_val, "std": std_val}
 
 
+def summarize_multi_seed(
+    per_run: Mapping[str, Mapping[str, Any]],
+) -> dict[str, dict[str, Any]]:
+    """Aggregate overall and per-Language Group metrics across seeds for each model."""
+    grouped_runs: dict[str, list[Mapping[str, Any]]] = {}
+    for run_id, metrics in per_run.items():
+        model_key = run_id.rsplit("_seed", 1)[0]
+        grouped_runs.setdefault(model_key, []).append(metrics)
+
+    summary: dict[str, dict[str, Any]] = {}
+    for model_key, runs in grouped_runs.items():
+        lang_summary: dict[str, dict[str, Any]] = {}
+        for lang in LANGUAGE_GROUPS:
+            lang_entries = [r["by_language_group"][lang] for r in runs]
+            count = int(lang_entries[0]["count"])
+            suppressed = any(bool(e["score_suppressed"]) for e in lang_entries)
+            if suppressed:
+                lang_summary[lang] = {
+                    "count": count,
+                    "score_suppressed": True,
+                    "macro_f1": None,
+                    "accuracy": None,
+                }
+            else:
+                lang_summary[lang] = {
+                    "count": count,
+                    "score_suppressed": False,
+                    "macro_f1": aggregate_multi_seed([float(e["macro_f1"]) for e in lang_entries]),
+                    "accuracy": aggregate_multi_seed([float(e["accuracy"]) for e in lang_entries]),
+                }
+
+        summary[model_key] = {
+            "macro_f1": aggregate_multi_seed([float(r["macro_f1"]) for r in runs]),
+            "accuracy": aggregate_multi_seed([float(r["accuracy"]) for r in runs]),
+            "by_language_group": lang_summary,
+        }
+    return summary
+
+
 def extract_errors_by_language(
     predictions: Sequence[PredictionResult],
     reviews_by_id: Mapping[str, ReviewRecord],
@@ -219,41 +258,64 @@ def plot_confusion_matrix(
     plt.close(fig)
 
 
+def _load_run_lrs(histories_dir: Path) -> dict[str, str]:
+    """Read logged learning rates from experiment_log.csv when available."""
+    log_path = histories_dir / "experiment_log.csv"
+    if not log_path.exists():
+        return {}
+    lrs: dict[str, str] = {}
+    with log_path.open("r", encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            rid = row.get("run_id", "")
+            lr_raw = row.get("lr", "")
+            if rid and lr_raw:
+                lrs[rid] = f"{float(lr_raw):g}"
+    return lrs
+
+
 def generate_report_figures(
     per_run: Mapping[str, Mapping[str, Any]],
     histories_dir: Path,
     figures_dir: Path,
+    seed: int = 42,
 ) -> list[Path]:
     """Generate loss-curve and confusion-matrix PNGs strictly from saved histories and metrics."""
     written: list[Path] = []
-    history_specs: tuple[tuple[str, str], ...] = (
-        ("LSTM Scratch (seed=42, lr=1e-3)", "history_lstm_scratch_seed42.json"),
-        ("DistilBERT Fine-tuned (seed=42, lr=2e-5)", "history_distilbert_finetuned_seed42.json"),
-        ("Negative Result: DistilBERT High LR (lr=5e-4)", "history_distilbert_high_lr_seed42.json"),
+    run_lrs = _load_run_lrs(histories_dir)
+    history_runs: tuple[tuple[str, str], ...] = (
+        (f"lstm_scratch_seed{seed}", "LSTM Scratch"),
+        (f"distilbert_finetuned_seed{seed}", "DistilBERT Fine-tuned"),
+        (f"distilbert_high_lr_seed{seed}", "Negative Result: DistilBERT High LR"),
     )
     histories_by_label: dict[str, dict[str, Any]] = {}
-    for label, filename in history_specs:
-        path = histories_dir / filename
+    for run_id, title_prefix in history_runs:
+        path = histories_dir / f"history_{run_id}.json"
         if path.exists():
+            lr_suffix = f", lr={run_lrs[run_id]}" if run_id in run_lrs else ""
+            label = (
+                f"{title_prefix} (lr={run_lrs[run_id]})"
+                if "High LR" in title_prefix and run_id in run_lrs
+                else f"{title_prefix} (seed={seed}{lr_suffix})"
+            )
             histories_by_label[label] = json.loads(path.read_text(encoding="utf-8"))
     if histories_by_label:
         loss_path = figures_dir / "loss_curves.png"
         plot_loss_curves(histories_by_label, loss_path)
         written.append(loss_path)
 
-    cm_specs: tuple[tuple[str, str, str], ...] = (
+    cm_runs: tuple[tuple[str, str, str], ...] = (
         (
-            "distilbert_finetuned_seed42",
-            "cm_distilbert_seed42.png",
-            "DistilBERT Fine-tuned (seed=42) — Test Confusion Matrix",
+            f"distilbert_finetuned_seed{seed}",
+            f"cm_distilbert_seed{seed}.png",
+            f"DistilBERT Fine-tuned (seed={seed}) — Test Confusion Matrix",
         ),
         (
-            "lstm_scratch_seed42",
-            "cm_lstm_seed42.png",
-            "LSTM Scratch (seed=42) — Test Confusion Matrix",
+            f"lstm_scratch_seed{seed}",
+            f"cm_lstm_seed{seed}.png",
+            f"LSTM Scratch (seed={seed}) — Test Confusion Matrix",
         ),
     )
-    for run_id, filename, title in cm_specs:
+    for run_id, filename, title in cm_runs:
         if run_id in per_run:
             out_path = figures_dir / filename
             plot_confusion_matrix(per_run[run_id]["confusion_matrix"], out_path, title=title)
@@ -281,17 +343,11 @@ def main() -> None:
     )
 
     per_run: dict[str, dict[str, Any]] = {}
-    grouped_f1: dict[str, list[float]] = {}
-    grouped_acc: dict[str, list[float]] = {}
-
     for pred_file in sorted(args.predictions_dir.glob("*.csv")):
         run_id = pred_file.stem
         preds = load_predictions_csv(pred_file)
         metrics = evaluate_predictions(preds)
         per_run[run_id] = metrics
-        model_key = run_id.rsplit("_seed", 1)[0]
-        grouped_f1.setdefault(model_key, []).append(metrics["macro_f1"])
-        grouped_acc.setdefault(model_key, []).append(metrics["accuracy"])
 
         if reviews_by_id:
             errors = extract_errors_by_language(preds, reviews_by_id)
@@ -299,14 +355,7 @@ def main() -> None:
                 json.dumps(errors, ensure_ascii=False, indent=2), encoding="utf-8"
             )
 
-    multi_seed_summary = {
-        model_key: {
-            "macro_f1": aggregate_multi_seed(f1_vals),
-            "accuracy": aggregate_multi_seed(grouped_acc[model_key]),
-        }
-        for model_key, f1_vals in grouped_f1.items()
-    }
-
+    multi_seed_summary = summarize_multi_seed(per_run)
     summary = {"per_run": per_run, "multi_seed": multi_seed_summary}
     (args.output_dir / "recomputed_metrics.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"

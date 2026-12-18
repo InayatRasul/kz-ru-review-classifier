@@ -14,6 +14,7 @@ from review_classifier.evaluate import (
     generate_report_figures,
     load_predictions_csv,
     save_predictions_csv,
+    summarize_multi_seed,
 )
 from review_classifier.models.base import PredictionResult
 from review_classifier.run_experiment import run_single_experiment
@@ -200,3 +201,37 @@ def test_extract_errors_by_language_and_generate_report_figures_from_saved_files
     for png in written:
         assert png.exists() and png.stat().st_size > 1000
         assert png.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"
+
+
+def test_summarize_multi_seed_computes_per_language_group_mean_and_std_and_suppresses_small_groups() -> None:
+    seed42_preds = [
+        _pred(f"r{i}", "positive", "positive", "ru") for i in range(20)
+    ] + [
+        _pred(f"k{i}", "delivery_problem", "delivery_problem" if i < 10 else "positive", "kk")
+        for i in range(20)
+    ] + [
+        _pred(f"m{i}", "quality_problem", "positive", "mixed") for i in range(5)
+    ]
+    seed123_preds = [
+        _pred(f"r{i}", "positive", "positive" if i < 16 else "wrong_item", "ru") for i in range(20)
+    ] + [
+        _pred(f"k{i}", "delivery_problem", "delivery_problem", "kk") for i in range(20)
+    ] + [
+        _pred(f"m{i}", "quality_problem", "quality_problem", "mixed") for i in range(5)
+    ]
+    per_run = {
+        "distilbert_finetuned_seed42": evaluate_predictions(seed42_preds, min_group_size=20),
+        "distilbert_finetuned_seed123": evaluate_predictions(seed123_preds, min_group_size=20),
+    }
+
+    summary = summarize_multi_seed(per_run)
+    db = summary["distilbert_finetuned"]
+    assert db["macro_f1"]["n"] == 2
+    assert db["by_language_group"]["ru"]["count"] == 20
+    assert db["by_language_group"]["ru"]["score_suppressed"] is False
+    assert db["by_language_group"]["ru"]["macro_f1"]["n"] == 2
+    assert db["by_language_group"]["kk"]["score_suppressed"] is False
+    assert db["by_language_group"]["kk"]["macro_f1"]["n"] == 2
+    assert db["by_language_group"]["mixed"]["count"] == 5
+    assert db["by_language_group"]["mixed"]["score_suppressed"] is True
+    assert db["by_language_group"]["mixed"]["macro_f1"] is None

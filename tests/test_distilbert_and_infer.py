@@ -11,7 +11,7 @@ import torch
 from transformers import DistilBertConfig, PreTrainedTokenizerFast
 
 from review_classifier.domain import CATEGORIES, ReviewRecord
-from review_classifier.infer import predict_single_review
+from review_classifier.infer import load_classifier, predict_reviews, predict_single_review
 from review_classifier.models.distilbert import DistilBertAdapter, DistilBertRunConfig
 
 
@@ -152,3 +152,11 @@ def test_distilbert_frozen_keeps_encoder_unchanged_and_finetuned_roundtrips_and_
     assert out["predicted_category"] in CATEGORIES
     assert set(out["probabilities"].keys()) == set(CATEGORIES)
     assert abs(sum(out["probabilities"].values()) - 1.0) < 1e-4
+
+    # 4. Batched helper supports confidence-thresholded routing without reloading weights
+    clf = load_classifier(ckpt_dir, device="cpu")
+    auto_out = predict_reviews(clf, ["товар жақсы но доставка кешігіп келді"], confidence_threshold=0.0)
+    human_out = predict_reviews(clf, ["товар жақсы но доставка кешігіп келді"], confidence_threshold=1.01)
+    assert auto_out[0]["routing"] == "auto_route"
+    assert human_out[0]["routing"] == "human_review"
+    assert auto_out[0]["predicted_category"] == out["predicted_category"]
