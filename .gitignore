@@ -1,0 +1,22 @@
+# Virtual environments & caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local model weights (hosted via GitHub Release, not Git)
+checkpoints/
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# Local raw pre-labeling archive (kept offline for defense verification)
+raw_archive/
+
+# OS & editor files
+.DS_Store
+*.swp
+.ipynb_checkpoints/
